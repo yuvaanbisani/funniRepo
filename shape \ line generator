@@ -1,0 +1,12 @@
+#funi thingie generator
+import turtle
+import random
+turtle.left(random.randint(1, 360))
+turtle.forward(random.randint(1, 100))
+turtle.left(random.randint(1, 360))
+turtle.forward(random.randint(1, 100))
+turtle.left(random.randint(1, 360))
+turtle.forward(random.randint(1, 100))
+turtle.left(random.randint(1, 360))
+turtle.forward(random.randint(1, 100))
+turtle.exitonclick()
