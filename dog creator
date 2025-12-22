@@ -3,10 +3,17 @@ class Dog:
         self.name = name
         self.breed = breed
         self.color = color
+
 name = input("enter dog name : ")
 breed = input("enter dog breed : ")
 color = input("enter dog color : ")
 
+article = ""
+if color[0:1] == "a" or color[0:1] == "e" or color[0:1] == "i" or color[0:1] == "o" or color[0:1] == "u":
+    article = "an"
+else:
+    article = "a"
+
 dog = Dog(name, breed, color)
-print("\nthis dog's name is {}".format(dog.name))
-print("this dog's breed is a/an {} {}".format(dog.color, dog.breed))
+print("\nthis dog's name is '{}'.".format(dog.name))
+print("this dog's breed is", article, "{} {}.".format(dog.color, dog.breed)) 
