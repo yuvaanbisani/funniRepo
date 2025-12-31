@@ -1,0 +1,56 @@
+#number trap
+import random
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+def showlist():
+    print("01  02  03  04  05")
+    print("06  07  08  09  10")
+    print("11  12  13  14  15")
+
+def startgame():
+        
+    "instructions"
+    
+    print("hello! you are playing Number Trap! to play, you must:")
+    print("\t 1) pick a number from the list to trap. similarly, a bot is also picking a number to trap.")
+    print("\t 2) pick a number from the list and the bot will pick another number from the list.")
+    print("\t 3) if you pick the bots number, you lose! if the bot picks your number, they lose!")
+    
+    "start"
+    
+    showlist()
+    
+    
+    for starturn in range(2):
+        if starturn % 2 == 0:
+            while True:
+                trapY = int(input("enter a number to be trapped. (0, 14) : "))
+                if trapY not in numbers:
+                    trapY = int(input("wrong input! enter a number to be trapped. (0, 14) : "))
+        
+        else: 
+            trapB = int(random.choice(numbers))
+    
+    "actual game and loss"
+    
+    for turn in range(len(numbers)):
+        showlist()
+        if turn % 2 == 0:
+            while True:
+                inputY = int(input("enter a number from numbers : "))
+                if inputY == trapB:
+                    print("hehe! you lost!")
+                else:
+                    print(inputY, "is safe.")
+                if inputY not in numbers:
+                    inputY = int(input("wrong input! enter a number to be selected. (0, 14) : "))
+
+        else:
+            inputB = random.choice(numbers)
+            print("the bot chose", inputB)
+            if inputB == trapY:
+                print("woohoo! the bot lost!")
+            else:
+                print(inputB, "is safe.")
+
+
+startgame()
